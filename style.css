@@ -4,9 +4,10 @@
     box-sizing: border-box;
 }
 
+
 body{
     font-family: 'Poppins', sans-serif;
-    background-color: #7e3d3d;
+    background-color: var(--color-fondo);
 }
 
 .Login-Container{
@@ -15,20 +16,20 @@ body{
     align-items: center;
     height: 100vh;
 }
-.Login-Form{
-    background-color: #fff;
+.login-form{
+    background-color:var(--color-fondo__tarjeta);
     padding: 40px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
     width: 400px;
     
 }
-.Login-Form button{
-    background-color: #b23838;
+.login-form__button{
+    background-color: var(--color-del-boton);
     color: #ffffff;
     border: none;
     padding: 10px 20px;
-    border-radius: 5px;
+    border-radius: var(--radio-boton);
     cursor: pointer;
     transition: background-color 0.3s ease;
     align-content: center;
@@ -37,19 +38,18 @@ body{
     margin: 5px auto 0;
 }
 
-.Login-Form button:hover {
+.login-form__button:hover {
     background-color: #2a2626;
     color: white;
 }
 
-.Login-Form h1{
+.login-form h1{
     text-align: center;
     margin-bottom: 10px;
     color: #000000;
 }
 
-.Login-Form input[type="email"],
-.Login-Form input[type="password"]{
+.login-form__input{
     width: 100%;
     padding: 8px;
     margin-bottom: 8px;

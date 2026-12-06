@@ -6,16 +6,19 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Worklab-login</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design-system.css">
     <script src="script.js" defer></script>
 </head>
 
 <body>
     <div class="Login-Container">
-        <form class="Login-Form" id="loginForm">
+        <form class="login-form" id="loginForm">
             <h1>Login</h1>
-            <input type="email" name="email" placeholder="Email" class="email" id="Email">
-            <input type="password" name="password" placeholder="Password" class="password" id="Password">
-            <button type="submit">Login</button>
+            <label for="Email">Correo</label>
+            <input type="email" name="email" placeholder="Email" class="login-form__input" id="Email">
+            <label for="Password">Contraseña</label>
+            <input type="password" name="password" placeholder="Password" class="login-form__input" id="Password">
+            <button type="submit" class="login-form__button">Login</button>
             <p id="mensaje"></p>
         </form>
     </div>
