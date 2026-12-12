@@ -1,30 +1,35 @@
-*{
+* {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
 
-body{
+body {
     font-family: 'Poppins', sans-serif;
     background-color: var(--color-fondo);
 }
 
-.Login-Container{
+.Login-Container {
     display: flex;
     justify-content: center;
     align-items: center;
     height: 100vh;
+    padding: 16px;
 }
-.login-form{
-    background-color:var(--color-fondo__tarjeta);
+
+.login-form {
+    background-color: var(--color-fondo__tarjeta);
     padding: 40px;
     border-radius: 10px;
     box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
-    width: 400px;
-    
+    width: 100%;
+    max-width: 400px;
+
+
 }
-.login-form__button{
+
+.login-form__button {
     background-color: var(--color-del-boton);
     color: #ffffff;
     border: none;
@@ -43,17 +48,21 @@ body{
     color: white;
 }
 
-.login-form h1{
+.login-form h1 {
     text-align: center;
     margin-bottom: 10px;
     color: #000000;
 }
 
-.login-form__input{
+.login-form__input {
     width: 100%;
     padding: 8px;
     margin-bottom: 8px;
     border: 1px solid #ccc;
     border-radius: 5px;
     text-align: center;
+}
+
+#mensaje:not(:empty) {
+    margin-top: 12px;
 }

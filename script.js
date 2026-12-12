@@ -1,23 +1,25 @@
-console.log("Hola, estoy aprendiendo JavaScript");
 
 //http://192.168.40.8:3000
-    const formulario = document.getElementById("loginForm");
-    const emailInput = document.getElementById("Email");
-    const passwordInput = document.getElementById("Password");
+const formulario = document.getElementById("loginForm");
+const emailInput = document.getElementById("Email");
+const passwordInput = document.getElementById("Password");
+const mensaje = document.getElementById("mensaje");
+const dominioPermitidos = /@(gmail\.com|outlook\.es)$/i;
 
-    console.log(formulario);
+console.log(formulario);
 
-    formulario.addEventListener("submit", async (event) => {
+formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
 
     const email = emailInput.value;
     const password = passwordInput.value;
 
-    console.log("Email:", email);
-    console.log("Contraseña capturada:", password);
+    if (!dominioPermitidos.test(email)) {
+        mensaje.textContent = "Usa un correo de Gmail o de Outlook.es.";
+        return;
+    }
 
-
-        const datos = {
+    const datos = {
         email: email,
         password: password
     };
