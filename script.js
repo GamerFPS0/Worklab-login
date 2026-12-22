@@ -31,7 +31,7 @@ formulario.addEventListener("submit", async (event) => {
     try {
         mostrarMensaje("Conectando...");
 
-        // 3. Enviar los datos al servidor
+        // Enviar los datos al servidor
         const respuesta = await fetch(
             "http://192.168.40.8:3000/api/auth",
             {
@@ -39,13 +39,19 @@ formulario.addEventListener("submit", async (event) => {
                 headers: {
                     "Content-Type": "application/json"
                 },
-                body: JSON.stringify(datos)
+                body: JSON.stringify(datos),
+                signal: AbortSignal.timeout(10000)
             }
         );
 
-        // 4. Comprobar la respuesta HTTP
+        // Comprobar la respuesta HTTP
         if (respuesta.status === 401) {
             mostrarMensaje("Correo o contraseña incorrectos.", true);
+            return;
+        }
+
+        if (respuesta.status === 400) {
+            mostrarMensaje("Revisa el correo y la contraseña.", true);
             return;
         }
 

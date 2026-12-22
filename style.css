@@ -43,8 +43,13 @@ body {
     margin: var(--espacio-xs) auto 0;
 }
 
-.login-form__button:hover {
+.login-form__button:hover:enabled {
     background-color: var(--color-del-boton-hover);
+}
+
+.login-form__button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
 }
 
 .login-form__title {
