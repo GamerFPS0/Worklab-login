@@ -1,6 +1,16 @@
 :root {
-  --color-del-boton:#b23838;
-  --color-fondo:#7e3d3d;
-  --color-fondo__tarjeta:white;
-  --radio-boton: 5px;  
+  --color-del-boton:#1f4e79;
+  --color-del-boton-hover:#163a5c;
+  --color-texto-boton:#ffffff;
+  --color-fondo:#e9eef3;
+  --color-fondo__tarjeta:#ffffff;
+  --color-texto:#1f2933;
+  --color-borde:#7b8794;
+  --color-foco:#1f4e79;
+  --color-error:#b42318;
+  --radio-boton: 5px;
+  --radio-campo: 5px;
+  --radio-tarjeta: 10px;
+  --espacio-xs: 5px;
+  --espacio-sm: 10px;
 }

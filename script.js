@@ -1,12 +1,14 @@
-
-//http://192.168.40.8:3000
 const formulario = document.getElementById("loginForm");
 const emailInput = document.getElementById("Email");
 const passwordInput = document.getElementById("Password");
 const mensaje = document.getElementById("mensaje");
+const botonLogin = formulario.querySelector("button");
 const dominioPermitidos = /@(gmail\.com|outlook\.es)$/i;
 
-console.log(formulario);
+function mostrarMensaje(texto, esError = false) {
+    mensaje.textContent = texto;
+    mensaje.classList.toggle("login-form__message--error", esError);
+}
 
 formulario.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -15,7 +17,7 @@ formulario.addEventListener("submit", async (event) => {
     const password = passwordInput.value;
 
     if (!dominioPermitidos.test(email)) {
-        mensaje.textContent = "Usa un correo de Gmail o de Outlook.es.";
+        mostrarMensaje("Usa un correo de Gmail o de Outlook.es.", true);
         return;
     }
 
@@ -24,8 +26,10 @@ formulario.addEventListener("submit", async (event) => {
         password: password
     };
 
+    botonLogin.disabled = true;
+
     try {
-        mensaje.textContent = "Conectando...";
+        mostrarMensaje("Conectando...");
 
         // 3. Enviar los datos al servidor
         const respuesta = await fetch(
@@ -40,22 +44,21 @@ formulario.addEventListener("submit", async (event) => {
         );
 
         // 4. Comprobar la respuesta HTTP
+        if (respuesta.status === 401) {
+            mostrarMensaje("Correo o contraseña incorrectos.", true);
+            return;
+        }
+
         if (!respuesta.ok) {
             throw new Error("Error HTTP: " + respuesta.status);
         }
 
-        console.log("Estado:", respuesta.status);
-        mensaje.textContent = "Solicitud recibida por el servidor";
+        mostrarMensaje("Solicitud recibida por el servidor");
 
     } catch (error) {
         console.error("Error de conexión:", error);
-        mensaje.textContent = "No se pudo completar la solicitud";
+        mostrarMensaje("El servidor no está disponible. Intenta más tarde.", true);
+    } finally {
+        botonLogin.disabled = false;
     }
 });
-
-//hacer la primera capa de validacion de frontend, para que no se envie el formulario si los campos estan vacios
-// y hacer UI y UX para que el usuario sepa que debe llenar los campos, y si los llena mal, que se le indique que lo haga correctamente, UI meteler colores mas cosas, UX 
-// se requiere el desing sistem y con el responsive desing y las media quierys 
-// meter conceptos de UX debo darle al usuario una retroalimentación visual y textual de lo que está haciendo mal, por ejemplo, si el email no es válido, mostrar un mensaje debajo del campo de email indicando que debe ingresar un email válido.
-//
-
