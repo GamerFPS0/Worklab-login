@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Worklab-login</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="design-system.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <div class="login-page">
+        <form class="login-form" id="loginForm">
+            <h1 class="login-form__title">Login</h1>
+            <label for="Email">Correo</label>
+            <input type="email" name="email" placeholder="Email" class="login-form__input" id="Email" required> 
+            <label for="Password">Contraseña</label>
+            <input type="password" name="password" placeholder="Password" class="login-form__input" id="Password" required>
+            <button type="submit" class="login-form__button">Login</button>
+            <p class="login-form__message" id="mensaje" role="status"></p>
+        </form>
+    </div>
+</body>
+</html>
