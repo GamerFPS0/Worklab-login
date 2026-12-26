@@ -15,7 +15,7 @@ body {
     display: flex;
     justify-content: center;
     align-items: center;
-    height: 100vh;
+    min-height: 100vh;
     padding: 16px;
 }
 
@@ -57,6 +57,11 @@ body {
     margin-bottom: var(--espacio-sm);
 }
 
+.login-form__label {
+    display: block;
+    margin-bottom: 4px;
+}
+
 .login-form__input {
     width: 100%;
     padding: 8px;
@@ -64,6 +69,10 @@ body {
     border: 1px solid var(--color-borde);
     border-radius: var(--radio-campo);
     text-align: center;
+}
+
+.login-form__input--error {
+    border-color: var(--color-error);
 }
 
 .login-form__input:focus-visible,
